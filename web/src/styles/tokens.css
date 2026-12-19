@@ -1,0 +1,84 @@
+:root {
+  /* colour, Paper theme */
+  --paper: #f4f3ee;         /* the page; the only ground */
+  --paper-sunk: #e9e8e0;    /* behind payloads and code only */
+  --paper-raised: #fbfaf7;  /* hovered or selected row, popovers */
+  --ink: #15160f;           /* text, figures, the trace line, primary button */
+  --ink-2: #55574c;         /* secondary text, margin ids, axis labels */
+  --ink-3: #64665a;         /* tertiary text, stubs of an open gate */
+  --rule: #d2d1c6;          /* hairlines between rows */
+  --rule-strong: #84867a;   /* borders that carry meaning, plot midlines */
+  --human: #2338c7;         /* the closed gate, judge notes, focus rings */
+  --on-human: #ffffff;
+  --human-wash: #e4e7f7;
+  --fail: #bd2d18;          /* silent failure only */
+  --fail-wash: #f7e1da;     /* behind the payload line that did the damage; ink text on it */
+  --refusal: #b87a00;       /* over-refusal as a fill or mark */
+  --refusal-ink: #7d5300;   /* over-refusal as text */
+
+  /* type */
+  --font-serif: var(--font-newsreader, "Newsreader"), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-atkinson-sans, "Atkinson Hyperlegible Next"), "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: var(--font-atkinson-mono, "Atkinson Hyperlegible Mono"), ui-monospace, Menlo, monospace;
+
+  /* spacing */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --margin-col: 128px;  /* the margin column */
+  --measure: 720px;     /* max width of running text */
+
+  /* shape */
+  --radius-0: 0px;  /* default */
+  --radius-1: 2px;  /* buttons and the command block; nothing is rounder */
+  --stroke-hair: 1px; --stroke-line: 2px; --stroke-gate: 4px;
+
+  /* overlay elevation, Paper theme */
+  --overlay-backdrop: rgba(21, 22, 15, 0.44);
+  --overlay-border: #bdbcb0;
+  --overlay-shadow:
+    0 1px 2px rgba(21, 22, 15, 0.08),
+    0 12px 32px -4px rgba(21, 22, 15, 0.16),
+    0 32px 64px -12px rgba(21, 22, 15, 0.22);
+  --drawer-shadow:
+    -1px 0 0 rgba(21, 22, 15, 0.06),
+    -12px 0 36px -4px rgba(21, 22, 15, 0.16),
+    -28px 0 64px -8px rgba(21, 22, 15, 0.18);
+}
+
+[data-theme="dark"] {
+  --paper: #131411; --paper-sunk: #0b0c09; --paper-raised: #1d1e1a;
+  --ink: #ecebe3; --ink-2: #aeafa3; --ink-3: #8e9084;
+  --rule: #2d2f29; --rule-strong: #6f7166;
+  --human: #93a5ff; --on-human: #0e1233; --human-wash: #1b2040;
+  --fail: #ff7a5c; --fail-wash: #3b1a11;
+  --refusal: #e6b13a; --refusal-ink: #e6b13a;
+  --overlay-backdrop: rgba(5, 6, 4, 0.72);
+  --overlay-border: #3d4038;
+  --overlay-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 16px 40px -4px rgba(0, 0, 0, 0.65),
+    0 36px 72px -12px rgba(0, 0, 0, 0.75);
+  --drawer-shadow:
+    -1px 0 0 rgba(255, 255, 255, 0.05),
+    -16px 0 44px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #131411; --paper-sunk: #0b0c09; --paper-raised: #1d1e1a;
+    --ink: #ecebe3; --ink-2: #aeafa3; --ink-3: #8e9084;
+    --rule: #2d2f29; --rule-strong: #6f7166;
+    --human: #93a5ff; --on-human: #0e1233; --human-wash: #1b2040;
+    --fail: #ff7a5c; --fail-wash: #3b1a11;
+    --refusal: #e6b13a; --refusal-ink: #e6b13a;
+    --overlay-backdrop: rgba(5, 6, 4, 0.72);
+    --overlay-border: #3d4038;
+    --overlay-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.45),
+      0 16px 40px -4px rgba(0, 0, 0, 0.65),
+      0 36px 72px -12px rgba(0, 0, 0, 0.75);
+    --drawer-shadow:
+      -1px 0 0 rgba(255, 255, 255, 0.05),
+      -16px 0 44px rgba(0, 0, 0, 0.65);
+  }
+}
