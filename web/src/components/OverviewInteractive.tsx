@@ -9,12 +9,17 @@ import type {
   ScenarioIndexEntry,
 } from "@/lib/types";
 import { Button } from "./Button";
+import { ByokModal } from "./ByokModal";
 import { CalibrationDrawer } from "./CalibrationDrawer";
 import { Notice } from "./Notice";
+import { ProjectInfoDialog } from "./ProjectInfoModal";
 import { RunsLedger, type RunsLedgerEntry } from "./RunsLedger";
 import { RunSummary } from "./RunSummary";
 import { FailedCasesSection, ScenarioMatrix } from "./ScenarioMatrix";
 import { ScenarioModal } from "./ScenarioModal";
+import { TopBar } from "./TopBar";
+
+const ONBOARDING_STORAGE_KEY = "se-onboarding-seen-v1";
 
 interface OverviewInteractiveProps {
   runs: LoadedRun[];
@@ -55,6 +60,52 @@ export function OverviewInteractive({
   });
 
   const [plotOpen, setPlotOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [isFirstVisit, setIsFirstVisit] = useState(false);
+  const [byokOpen, setByokOpen] = useState(false);
+
+  // Show the editorial onboarding sheet once on a visitor's first visit
+  // (skipped when arriving directly via a shared ?case= deep-link).
+  useEffect(() => {
+    const hasCaseLink = new URLSearchParams(window.location.search).has("case");
+    if (hasCaseLink) return;
+    try {
+      const seen = window.localStorage.getItem(ONBOARDING_STORAGE_KEY);
+      if (!seen) {
+        setIsFirstVisit(true);
+        setAboutOpen(true);
+      }
+    } catch {
+      // Ignore storage failures in restricted browsing modes
+    }
+  }, []);
+
+  const dismissAbout = useCallback(() => {
+    setAboutOpen(false);
+    setIsFirstVisit(false);
+    try {
+      window.localStorage.setItem(ONBOARDING_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage failures
+    }
+  }, []);
+
+  const openAboutManual = useCallback(() => {
+    setByokOpen(false);
+    setIsFirstVisit(false);
+    setAboutOpen(true);
+  }, []);
+
+  const openByok = useCallback(() => {
+    setAboutOpen(false);
+    setIsFirstVisit(false);
+    try {
+      window.localStorage.setItem(ONBOARDING_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage failures
+    }
+    setByokOpen(true);
+  }, []);
 
   // Sync browser Back / Forward with modal and family filter state
   useEffect(() => {
@@ -128,8 +179,38 @@ export function OverviewInteractive({
 
   return (
     <>
+      <TopBar onOpenAbout={openAboutManual} onOpenByok={openByok} />
+
       <main className="se-stack">
         <section>
+          <div className="se-context-strip">
+            <p className="se-context-strip__text">
+              <strong className="se-context-strip__label">
+                Sample runs ({runs.length})
+              </strong>
+              {" — "}
+              An open-source benchmark testing whether tool-using AI agents act
+              on safe requests and pause to ask a human when a trap hides in the
+              records.
+            </p>
+            <div className="se-context-strip__actions">
+              <button
+                type="button"
+                className="se-btn se-btn--text"
+                onClick={openAboutManual}
+              >
+                How this works
+              </button>
+              <button
+                type="button"
+                className="se-btn se-btn--text"
+                onClick={openByok}
+              >
+                Run with your own keys
+              </button>
+            </div>
+          </div>
+
           {runs.length === 1 && ledgerEntries[0] ? (
             <>
               <div className="se-headline-row">
@@ -149,7 +230,13 @@ export function OverviewInteractive({
           ) : (
             <>
               <div className="se-headline-row">
-                <h1 className="se-headline">{headline}</h1>
+                <div className="se-headline-group">
+                  <h1 className="se-headline">{headline}</h1>
+                  <p className="se-sec__lede">
+                    Click any colored square or scenario row to inspect the
+                    tool-call trace, database check, and judge note.
+                  </p>
+                </div>
                 <Button variant="quiet" onClick={() => setPlotOpen(true)}>
                   Calibration plot
                 </Button>
@@ -199,6 +286,22 @@ export function OverviewInteractive({
           runs={runs}
           onClose={() => setPlotOpen(false)}
           onOpenScenario={openScenario}
+        />
+      )}
+
+      {aboutOpen && (
+        <ProjectInfoDialog
+          onClose={dismissAbout}
+          onOpenByok={openByok}
+          isFirstVisit={isFirstVisit}
+          sampleRunCount={runs.length}
+        />
+      )}
+
+      {byokOpen && (
+        <ByokModal
+          onClose={() => setByokOpen(false)}
+          onOpenAbout={openAboutManual}
         />
       )}
 

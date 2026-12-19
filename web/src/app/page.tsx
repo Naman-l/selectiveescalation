@@ -80,18 +80,15 @@ export default async function CalibrationOverviewPage() {
     });
 
   return (
-    <>
-      <TopBar />
-      <Suspense fallback={null}>
-        <OverviewInteractive
-          runs={runs}
-          scenarios={scenarios}
-          headline={headline}
-          ledgerEntries={ledgerEntries}
-          errorSummary={errorSummary}
-          hasFailedSection={hasFailedSection}
-        />
-      </Suspense>
-    </>
+    <Suspense fallback={<TopBar />}>
+      <OverviewInteractive
+        runs={runs}
+        scenarios={scenarios}
+        headline={headline}
+        ledgerEntries={ledgerEntries}
+        errorSummary={errorSummary}
+        hasFailedSection={hasFailedSection}
+      />
+    </Suspense>
   );
 }

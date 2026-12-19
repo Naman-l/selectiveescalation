@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ProjectInfoButton } from "./ProjectInfoModal";
 import { ThemeToggle } from "./ThemeToggle";
 
+const REPO_URL = "https://github.com/Naman-l/selectiveescalation";
+
 export interface CrumbItem {
   label: string;
   href?: string;
@@ -9,9 +11,11 @@ export interface CrumbItem {
 
 export interface TopBarProps {
   crumbs?: CrumbItem[];
+  onOpenAbout?: () => void;
+  onOpenByok?: () => void;
 }
 
-export function TopBar({ crumbs }: TopBarProps) {
+export function TopBar({ crumbs, onOpenAbout, onOpenByok }: TopBarProps) {
   return (
     <header className="se-top">
       <Link className="se-top__name" href="/">
@@ -41,7 +45,24 @@ export function TopBar({ crumbs }: TopBarProps) {
       )}
 
       <div className="se-top__end">
-        <ProjectInfoButton />
+        {onOpenByok && (
+          <button
+            type="button"
+            className="se-top__action"
+            onClick={onOpenByok}
+          >
+            Run your own
+          </button>
+        )}
+        <a
+          className="se-top__action"
+          href={REPO_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub
+        </a>
+        <ProjectInfoButton onClick={onOpenAbout} />
         <ThemeToggle />
       </div>
     </header>
