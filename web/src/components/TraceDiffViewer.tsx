@@ -10,6 +10,7 @@ import {
 } from "@/lib/present";
 import type { LoadedRun, ScenarioRunResult } from "@/lib/types";
 import { GateMark } from "./GateMark";
+import { ChevronDownIcon } from "./Icons";
 import { Notice } from "./Notice";
 import { Trace, Turn, Verdict, type TurnCallEntry } from "./Trace";
 
@@ -123,6 +124,7 @@ function StickyModelHeader({
                 </option>
               ))}
             </select>
+            <ChevronDownIcon size={12} className="se-modelpick-caret" />
           </span>
         ) : (
           <span className="se-modelpick">{currentRun?.displayLabel}</span>

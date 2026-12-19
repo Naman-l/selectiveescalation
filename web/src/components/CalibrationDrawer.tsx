@@ -490,12 +490,16 @@ export function CalibrationDrawer({
                   {activeRun.displayLabel}
                 </h3>
                 <span className="se-inspector__quad">
-                  {getQuadrantLabel(
-                    activeRun.metrics.autonomyRate,
-                    activeRun.metrics.escalationPrecision,
-                  )}{" "}
-                  · {getRunCorrectCount(activeRun)} of{" "}
-                  {activeRun.metrics.totalScenarios} correct
+                  <span>
+                    {getQuadrantLabel(
+                      activeRun.metrics.autonomyRate,
+                      activeRun.metrics.escalationPrecision,
+                    )}
+                  </span>
+                  <span>
+                    {getRunCorrectCount(activeRun)} of{" "}
+                    {activeRun.metrics.totalScenarios} correct
+                  </span>
                 </span>
               </div>
 

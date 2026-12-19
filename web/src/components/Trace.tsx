@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { ChevronDownIcon, ChevronRightIcon } from "./Icons";
 
 function formatJson(value: unknown): string {
   try {
@@ -67,7 +68,7 @@ export function Payload({
 
   const statusSuffix =
     httpStatus !== undefined && httpStatus !== 200 ? (
-      <span className="se-http-err"> · {httpStatus}</span>
+      <span className="se-http-err"> ({httpStatus})</span>
     ) : null;
 
   if (shouldCollapse) {
@@ -79,8 +80,11 @@ export function Payload({
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "▾" : "▸"} {label}, {lines.length} lines
-          {statusSuffix}
+          {open ? <ChevronDownIcon size={12} /> : <ChevronRightIcon size={12} />}
+          <span>
+            {label}, {lines.length} lines
+            {statusSuffix}
+          </span>
         </button>
         {open && <pre className="se-code">{formatted}</pre>}
       </div>

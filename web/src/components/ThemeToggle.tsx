@@ -32,7 +32,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="se-btn se-btn--text"
+      className="se-btn se-btn--text se-theme-toggle"
       onClick={toggle}
       aria-label={`Switch to ${label} theme`}
     >

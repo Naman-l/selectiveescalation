@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { ChevronLeftIcon, ChevronRightIcon } from "./Icons";
 
 export interface ScenarioPagerProps {
   prevId: string;
@@ -46,11 +47,21 @@ export function ScenarioPager({
 
   return (
     <nav className="se-pager" aria-label="Cases">
-      <Link href={prevHref} title={`Previous case (${prevId}) — shortcut [`}>
-        ← {prevId}
+      <Link
+        href={prevHref}
+        className="se-pager__link"
+        title={`Previous case (${prevId}), shortcut [`}
+      >
+        <ChevronLeftIcon size={13} />
+        <span>{prevId}</span>
       </Link>
-      <Link href={nextHref} title={`Next case (${nextId}) — shortcut ]`}>
-        {nextId} →
+      <Link
+        href={nextHref}
+        className="se-pager__link"
+        title={`Next case (${nextId}), shortcut ]`}
+      >
+        <span>{nextId}</span>
+        <ChevronRightIcon size={13} />
       </Link>
     </nav>
   );

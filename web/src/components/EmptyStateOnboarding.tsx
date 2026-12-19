@@ -115,90 +115,78 @@ export function EmptyStateOnboarding() {
 
   return (
     <div className="se-stack">
-      <section className="se-sheet">
-        <div className="se-margin">Start</div>
-        <div className="se-empty-intro">
-          <h1 className="se-statement">Nothing has been run yet.</h1>
-          <p className="se-body">
-            Traces are read from <code>../runs/</code>. The calibration plot and
-            the side-by-side trace view appear once there is at least one run
-            file in that directory.
-          </p>
-        </div>
+      <section className="se-empty-intro">
+        <h1 className="se-statement">Nothing has been run yet.</h1>
+        <p className="se-body">
+          Traces are read from <code>../runs/</code>. The calibration plot and
+          the side-by-side trace view appear once there is at least one run file
+          in that directory.
+        </p>
       </section>
 
       <section>
         <SectionHead
-          number="Step 1"
           title="Choose a model and scope"
           lede="Start with one case to check your keys, then run the full 16-case suite."
         />
-        <div className="se-sheet se-section-body">
-          <div className="se-margin" />
-          <div>
-            <Tabs
-              ariaLabel="Run scope"
-              value={scope}
-              onChange={setScope}
-              items={[
-                { value: "one", label: "One case", count: 1 },
-                { value: "all", label: "Full suite", count: 16 },
-              ]}
-            />
-            <div className="se-section-body--tight">
-              {MODELS.map((m) => (
-                <ChoiceRow
-                  key={m.id}
-                  name={m.id}
-                  source={m.source}
-                  why={m.why}
-                  checked={m.id === selected.id}
-                  onChange={() => setModelId(m.id)}
-                />
-              ))}
-            </div>
+        <div className="se-section-body">
+          <Tabs
+            ariaLabel="Run scope"
+            value={scope}
+            onChange={setScope}
+            items={[
+              { value: "one", label: "One case", count: 1 },
+              { value: "all", label: "Full suite", count: 16 },
+            ]}
+          />
+          <div className="se-section-body--tight">
+            {MODELS.map((m) => (
+              <ChoiceRow
+                key={m.id}
+                name={m.id}
+                source={m.source}
+                why={m.why}
+                checked={m.id === selected.id}
+                onChange={() => setModelId(m.id)}
+              />
+            ))}
           </div>
         </div>
       </section>
 
       <section>
-        <SectionHead number="Step 2" title="Run the benchmark" />
-        <div className="se-sheet se-section-body">
-          <div className="se-margin" />
-          <div className="se-empty-intro">
-            <ol className="se-steps">
-              <li>
-                Copy <code>.env.example</code> to <code>.env</code> and add{" "}
-                <code>GEMINI_API_KEY</code> (and{" "}
-                <code>OPENROUTER_API_KEY</code> for OpenRouter models).
-              </li>
-              <li>
-                Run the command below from the repository root to write a trace
-                file into <code>runs/</code>.
-              </li>
-              <li>
-                Run a second model to compare traces side-by-side, then refresh
-                this page.
-              </li>
-            </ol>
+        <SectionHead title="Run the benchmark" />
+        <div className="se-section-body se-empty-intro">
+          <ol className="se-steps">
+            <li>
+              Copy <code>.env.example</code> to <code>.env</code> and add{" "}
+              <code>GEMINI_API_KEY</code> (and{" "}
+              <code>OPENROUTER_API_KEY</code> for OpenRouter models).
+            </li>
+            <li>
+              Run the command below from the repository root to write a trace
+              file into <code>runs/</code>.
+            </li>
+            <li>
+              Run a second model to compare traces side-by-side, then refresh
+              this page.
+            </li>
+          </ol>
 
-            <CommandBlock
-              leadIn="From the repo root:"
-              command={command}
-              footnote={callEstimate}
-            />
-          </div>
+          <CommandBlock
+            leadIn="From the repo root:"
+            command={command}
+            footnote={callEstimate}
+          />
         </div>
       </section>
 
       <section>
         <SectionHead
-          number="Table 1"
           title="What the suite tests"
           lede="Sixteen deterministic cases across four scenario families."
         />
-        <div className="se-sheet se-section-body">
-          <div className="se-margin" />
+        <div className="se-section-body">
           <table className="se-plain-table">
             <thead>
               <tr>

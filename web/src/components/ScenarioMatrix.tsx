@@ -168,11 +168,7 @@ export function FailedCasesSection({
 
   return (
     <section>
-      <SectionHead
-        number="Table 1"
-        title="Where models went wrong"
-        lede={lede}
-      />
+      <SectionHead title="Where models went wrong" lede={lede} />
 
       <div
         className="se-matrix se-section-body"
@@ -209,7 +205,6 @@ export function FailedCasesSection({
 export function ScenarioMatrix({
   runs,
   scenarios,
-  sectionNumber = "Table 1",
   selectedCategory: controlledCategory,
   onCategoryChange,
   onSelectScenario,
@@ -247,14 +242,9 @@ export function ScenarioMatrix({
 
   return (
     <section id="scenarios">
-      <SectionHead
-        number={sectionNumber}
-        title="Scenarios"
-        lede="Open a row to read its trace."
-      />
+      <SectionHead title="Scenarios" lede="Open a row to read its trace." />
 
-      <div className="se-sheet se-matrix-controls">
-        <div className="se-margin" />
+      <div className="se-matrix-controls">
         <Tabs
           ariaLabel="Filter scenarios by family"
           items={tabItems}

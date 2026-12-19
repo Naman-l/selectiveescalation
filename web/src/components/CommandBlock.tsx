@@ -26,7 +26,7 @@ export function CommandBlock({ command, leadIn, footnote }: CommandBlockProps) {
       {leadIn && <p className="se-cmd-lead">{leadIn}</p>}
       <div className="se-cmd">
         <code>{command}</code>
-        <button type="button" onClick={handleCopy}>
+        <button type="button" className="se-cmd__copy" onClick={handleCopy}>
           {copied ? "Copied" : "Copy"}
         </button>
       </div>

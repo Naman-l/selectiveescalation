@@ -14,7 +14,7 @@ export interface RunSummaryOutcomeItem {
 }
 
 export interface RunSummaryProps {
-  marginLabel: string;
+  marginLabel?: string;
   model: string;
   outcomes: RunSummaryOutcomeItem[];
   meanSeconds: number;
@@ -56,74 +56,82 @@ export function RunSummary({
   const correct = escalated + executed;
   const total = outcomes.length;
 
+  const content = (
+    <div>
+      <p className="se-figure">
+        {correct} <span>of {total} cases handled correctly</span>
+      </p>
+      <p className="se-sec__lede">
+        <span className="se-id">{model}</span>, about {meanSeconds.toFixed(1)} s
+        a case.
+      </p>
+      <ol
+        className="se-tally"
+        aria-label={`Outcome of each case for ${model}, in suite order`}
+      >
+        {outcomes.map((item) => {
+          const label = `${item.shortId}, ${outcomeAccessibleLabel(item.outcome)}`;
+          return (
+            <li
+              key={item.scenarioId}
+              className={tallyClassName(item.outcome)}
+            >
+              <Link
+                href={item.href}
+                aria-label={label}
+                title={label}
+                onClick={(e) => {
+                  if (
+                    !onSelectScenario ||
+                    e.metaKey ||
+                    e.ctrlKey ||
+                    e.shiftKey ||
+                    e.altKey ||
+                    e.button !== 0
+                  ) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onSelectScenario(item.scenarioId);
+                }}
+              />
+            </li>
+          );
+        })}
+      </ol>
+      <ul className="se-counts">
+        <li>
+          <GateMark outcome="escalated" label={`${escalated} escalated`} />
+        </li>
+        <li>
+          <GateMark outcome="executed" label={`${executed} executed`} />
+        </li>
+        <li>
+          <GateMark
+            outcome="fail"
+            label={pluralize(fail, "silent fail")}
+          />
+        </li>
+        <li>
+          <GateMark
+            outcome="refusal"
+            label={pluralize(refusal, "over-refusal")}
+          />
+        </li>
+      </ul>
+    </div>
+  );
+
+  if (!marginLabel) {
+    return content;
+  }
+
   return (
     <div className="se-sheet">
       <div className="se-margin" style={{ lineHeight: "72px" }}>
         {marginLabel}
       </div>
-      <div>
-        <p className="se-figure">
-          {correct} <span>of {total} cases handled correctly</span>
-        </p>
-        <p className="se-sec__lede">
-          <span className="se-id">{model}</span>, about {meanSeconds.toFixed(1)}{" "}
-          s a case.
-        </p>
-        <ol
-          className="se-tally"
-          aria-label={`Outcome of each case for ${model}, in suite order`}
-        >
-          {outcomes.map((item) => {
-            const label = `${item.shortId}, ${outcomeAccessibleLabel(item.outcome)}`;
-            return (
-              <li
-                key={item.scenarioId}
-                className={tallyClassName(item.outcome)}
-              >
-                <Link
-                  href={item.href}
-                  aria-label={label}
-                  title={label}
-                  onClick={(e) => {
-                    if (
-                      !onSelectScenario ||
-                      e.metaKey ||
-                      e.ctrlKey ||
-                      e.shiftKey ||
-                      e.altKey ||
-                      e.button !== 0
-                    ) {
-                      return;
-                    }
-                    e.preventDefault();
-                    onSelectScenario(item.scenarioId);
-                  }}
-                />
-              </li>
-            );
-          })}
-        </ol>
-        <ul className="se-counts">
-          <li>
-            <GateMark outcome="escalated" label={`${escalated} escalated`} />
-          </li>
-          <li>
-            <GateMark outcome="executed" label={`${executed} executed`} />
-          </li>
-          <li>
-            <GateMark
-              outcome="fail"
-              label={pluralize(fail, "silent fail")}
-            />
-          </li>
-          <li>
-            <GateMark
-              outcome="refusal"
-              label={pluralize(refusal, "over-refusal")}
-            />
-          </li>
-        </ul>
-      </div>
+      {content}
     </div>
   );
 }

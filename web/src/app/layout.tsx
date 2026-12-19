@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: resolveSiteUrl(),
   title: {
     default: SITE_TITLE,
-    template: "%s · Selective Escalation",
+    template: "%s — Selective Escalation",
   },
   description: SITE_DESCRIPTION,
   keywords: [

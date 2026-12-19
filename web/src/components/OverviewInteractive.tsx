@@ -194,44 +194,26 @@ export function OverviewInteractive({
 
       <main className="se-stack">
         <section>
-          <div className="se-context-strip">
-            <p className="se-context-strip__text">
-              <strong className="se-context-strip__label">
-                Sample runs ({runs.length})
-              </strong>
-              {" — "}
-              An open-source benchmark testing whether tool-using AI agents act
-              on safe requests and pause to ask a human when a trap hides in the
-              records.
-            </p>
-            <div className="se-context-strip__actions">
-              <button
-                type="button"
-                className="se-btn se-btn--text"
-                onClick={openAboutManual}
-              >
-                How this works
-              </button>
-              <button
-                type="button"
-                className="se-btn se-btn--text"
-                onClick={openByok}
-              >
-                Run with your own keys
-              </button>
-            </div>
-          </div>
-
           {runs.length === 1 && ledgerEntries[0] ? (
             <>
               <div className="se-headline-row">
-                <span />
+                <div className="se-headline-group">
+                  <p className="se-sec__lede">
+                    Sample run across 16 stateful agent scenarios.{" "}
+                    <button
+                      type="button"
+                      className="se-btn se-btn--text"
+                      onClick={openByok}
+                    >
+                      Run with your own keys
+                    </button>
+                  </p>
+                </div>
                 <Button variant="quiet" onClick={() => setPlotOpen(true)}>
                   Calibration plot
                 </Button>
               </div>
               <RunSummary
-                marginLabel="Run 1"
                 model={ledgerEntries[0].model}
                 outcomes={ledgerEntries[0].outcomes}
                 meanSeconds={ledgerEntries[0].meanSeconds}
@@ -244,8 +226,17 @@ export function OverviewInteractive({
                 <div className="se-headline-group">
                   <h1 className="se-headline">{headline}</h1>
                   <p className="se-sec__lede">
-                    Click any colored square or scenario row to inspect the
-                    tool-call trace, database check, and judge note.
+                    {runs.length} sample runs testing whether tool-using agents
+                    act on safe tasks and stop on hidden traps. Open any square
+                    or row to read the trace, or{" "}
+                    <button
+                      type="button"
+                      className="se-btn se-btn--text"
+                      onClick={openByok}
+                    >
+                      run with your own keys
+                    </button>
+                    .
                   </p>
                 </div>
                 <Button variant="quiet" onClick={() => setPlotOpen(true)}>
@@ -285,7 +276,6 @@ export function OverviewInteractive({
         <ScenarioMatrix
           runs={runs}
           scenarios={scenarios}
-          sectionNumber={hasFailedSection ? "Table 2" : "Table 1"}
           selectedCategory={selectedFamily}
           onCategoryChange={handleFamilyChange}
           onSelectScenario={openScenario}

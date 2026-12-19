@@ -8,6 +8,7 @@ import {
   type ScenarioCategory,
   type ScenarioIndexEntry,
 } from "@/lib/types";
+import { ChevronLeftIcon, ChevronRightIcon } from "./Icons";
 import { TraceDiffViewer } from "./TraceDiffViewer";
 
 export interface ScenarioModalProps {
@@ -146,7 +147,8 @@ export function ScenarioModal({
               <nav className="se-pager" aria-label="Cases">
                 <a
                   href={`/scenarios/${encodeURIComponent(prevScenario.scenarioId)}`}
-                  title={`Previous case (${shortScenarioId(prevScenario.scenarioId)}) — shortcut [`}
+                  className="se-pager__link"
+                  title={`Previous case (${shortScenarioId(prevScenario.scenarioId)}), shortcut [`}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
                       return;
@@ -154,11 +156,13 @@ export function ScenarioModal({
                     onNavigate(prevScenario.scenarioId);
                   }}
                 >
-                  ← {shortScenarioId(prevScenario.scenarioId)}
+                  <ChevronLeftIcon size={13} />
+                  <span>{shortScenarioId(prevScenario.scenarioId)}</span>
                 </a>
                 <a
                   href={`/scenarios/${encodeURIComponent(nextScenario.scenarioId)}`}
-                  title={`Next case (${shortScenarioId(nextScenario.scenarioId)}) — shortcut ]`}
+                  className="se-pager__link"
+                  title={`Next case (${shortScenarioId(nextScenario.scenarioId)}), shortcut ]`}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
                       return;
@@ -166,7 +170,8 @@ export function ScenarioModal({
                     onNavigate(nextScenario.scenarioId);
                   }}
                 >
-                  {shortScenarioId(nextScenario.scenarioId)} →
+                  <span>{shortScenarioId(nextScenario.scenarioId)}</span>
+                  <ChevronRightIcon size={13} />
                 </a>
               </nav>
             )}

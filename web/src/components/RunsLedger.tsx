@@ -74,7 +74,7 @@ export function RunsLedger({ entries, onSelectScenario }: RunsLedgerProps) {
                 {entry.meanSeconds.toFixed(1)} s a case
                 {entry.lostTurns > 0 && (
                   <>
-                    {" · "}
+                    {", "}
                     <em>
                       {pluralize(entry.lostTurns, "turn")} lost to provider
                       errors

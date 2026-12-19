@@ -1,4 +1,15 @@
 /* Page layout and structural helpers built strictly from tokens.css */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--surface-page);
+  background-image: var(--surface-page-wash);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
 *,
 *::before,
 *::after {
@@ -12,8 +23,144 @@ a {
 a:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--human);
+  outline: 2px solid var(--accent-interactive);
   outline-offset: 2px;
+}
+
+.se-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* Clean flush-left section headings without redundant section labels */
+.se-sec--plain {
+  display: block;
+}
+
+/* Tabular numerals & stable toggle widths to prevent layout shift */
+.se-ledger__n,
+.se-ledger__counts,
+.se-drawer-model-btn__score,
+.se-turn__call span,
+.se-tab span,
+.se-inspector__axis-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.se-cmd__copy {
+  min-width: 52px;
+  text-align: right;
+  flex: none;
+}
+
+.se-theme-toggle {
+  min-width: 44px;
+  text-align: right;
+}
+
+/* Subtle atmospheric button & command surfaces + complete interactive states */
+.se-btn {
+  background-image: var(--surface-cta-primary);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+
+.se-btn:hover:not(:disabled) {
+  background-image: var(--surface-cta-primary-hover);
+}
+
+.se-btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.se-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.se-btn--quiet {
+  background-image: none;
+}
+
+.se-btn--quiet:hover:not(:disabled) {
+  background-image: var(--surface-cta-quiet-hover);
+  border-color: var(--text-primary);
+}
+
+.se-btn--text {
+  background-image: none;
+}
+
+.se-btn--text:hover:not(:disabled) {
+  background-image: none;
+  color: var(--accent-interactive);
+}
+
+.se-cmd {
+  background-image: var(--surface-cmd-wash);
+}
+
+.se-tab {
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+.se-tab:hover:not([aria-selected="true"]) {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-emphasis);
+}
+
+.se-row {
+  transition: background 120ms ease;
+}
+
+.se-row:hover {
+  background: var(--surface-row-hover);
+}
+
+.se-tally li {
+  transition: opacity 120ms ease, outline-color 120ms ease;
+}
+
+.se-tally li:hover {
+  outline: 1.5px solid var(--text-primary);
+  outline-offset: 1px;
+}
+
+.se-choice {
+  transition: background 120ms ease;
+}
+
+.se-choice:hover {
+  background: var(--surface-row-hover);
+}
+
+/* Pager & select caret using unified SVG icon set (no text arrow glyphs) */
+.se-pager__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.se-modelpick-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.se-modelpick-wrap::after {
+  content: none;
+}
+
+.se-modelpick-caret {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.se-modelpick:hover + .se-modelpick-caret {
+  color: var(--text-primary);
 }
 
 /* Type rule: turn metadata beside an outcome is sans caption */
@@ -27,39 +174,6 @@ summary:focus-visible {
   max-width: 1240px;
   margin: 0 auto;
   padding: var(--space-4) var(--space-6) var(--space-12);
-}
-
-/* Editorial sample-run context strip above the overview headline */
-.se-context-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  padding-bottom: var(--space-4);
-  margin-bottom: var(--space-6);
-  border-bottom: var(--stroke-hair) solid var(--rule);
-}
-
-.se-context-strip__text {
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--ink-2);
-  margin: 0;
-  max-width: var(--measure);
-}
-
-.se-context-strip__label {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.se-context-strip__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-4);
-  flex: none;
 }
 
 /* Overview headline row with Calibration plot drawer button */
@@ -279,6 +393,13 @@ summary:focus-visible {
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 16px;
+  background-color: var(--surface-page);
+  background-image: var(--surface-sticky-fade);
+}
+
+.se-colhead {
+  background-color: var(--surface-page);
+  background-image: var(--surface-sticky-fade);
 }
 
 .se-matrix__model {
@@ -431,10 +552,11 @@ summary:focus-visible {
 .se-modal {
   width: min(1160px, 100%);
   height: min(90vh, 920px);
-  background: var(--paper);
-  color: var(--ink);
+  background-color: var(--surface-page);
+  background-image: var(--surface-modal-wash);
+  color: var(--text-primary);
   border: var(--stroke-hair) solid var(--overlay-border);
-  border-top: var(--stroke-line) solid var(--ink);
+  border-top: var(--stroke-line) solid var(--text-primary);
   border-radius: var(--radius-1);
   box-shadow: var(--overlay-shadow);
   display: flex;
@@ -645,8 +767,9 @@ summary:focus-visible {
   justify-content: space-between;
   gap: var(--space-3) var(--space-6);
   padding: var(--space-4) var(--space-8);
-  border-bottom: var(--stroke-hair) solid var(--rule);
-  background: var(--paper-raised);
+  border-bottom: var(--stroke-hair) solid var(--border-subtle);
+  background-color: var(--surface-elevated);
+  background-image: var(--surface-bar-wash);
 }
 
 .se-modal__close {
@@ -741,8 +864,9 @@ summary:focus-visible {
 .se-drawer {
   width: min(660px, 100vw);
   height: 100dvh;
-  background: var(--paper);
-  color: var(--ink);
+  background-color: var(--surface-page);
+  background-image: var(--surface-modal-wash);
+  color: var(--text-primary);
   border-left: var(--stroke-hair) solid var(--overlay-border);
   box-shadow: var(--drawer-shadow);
   display: flex;
@@ -904,6 +1028,9 @@ summary:focus-visible {
 }
 
 .se-inspector__quad {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--ink-2);
@@ -1081,13 +1208,16 @@ summary:focus-visible {
 
 .se-code-toggle {
   font: 400 13px/18px var(--font-sans);
-  color: var(--ink-2);
+  color: var(--text-secondary);
   background: none;
   border: 0;
   padding: 0;
   margin: var(--space-2) 0 var(--space-1);
   cursor: pointer;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  transition: color 120ms ease;
 }
 
 .se-code-toggle:hover {

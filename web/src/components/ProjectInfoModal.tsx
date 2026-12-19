@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "./Button";
 import { GateMark } from "./GateMark";
+import { InfoIcon } from "./Icons";
 
 const REPO_URL = "https://github.com/Naman-l/selectiveescalation";
 
@@ -58,11 +59,7 @@ export function ProjectInfoDialog({
         aria-labelledby="se-about-title"
       >
         <div className="se-modal__bar">
-          <span className="se-id">
-            {isFirstVisit
-              ? "Welcome · Selective Escalation"
-              : "About Selective Escalation"}
-          </span>
+          <span className="se-id">Selective Escalation</span>
           <span className="se-modal__close">
             <kbd className="se-kbd" aria-hidden="true">
               Esc
@@ -200,28 +197,7 @@ export function ProjectInfoButton({ onClick }: ProjectInfoButtonProps) {
         aria-label="About this project"
         title="About Selective Escalation"
       >
-        <svg
-          width="17"
-          height="17"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle
-            cx="8"
-            cy="8"
-            r="6.75"
-            stroke="currentColor"
-            strokeWidth="1.25"
-          />
-          <path
-            d="M8 7.25v4"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="square"
-          />
-          <circle cx="8" cy="4.75" r="0.8" fill="currentColor" />
-        </svg>
+        <InfoIcon size={17} />
       </button>
 
       {!onClick && open && <ProjectInfoDialog onClose={handleClose} />}

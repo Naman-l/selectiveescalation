@@ -1,5 +1,5 @@
 :root {
-  /* colour, Paper theme */
+  /* Paper theme — base palette */
   --paper: #f4f3ee;         /* the page; the only ground */
   --paper-sunk: #e9e8e0;    /* behind payloads and code only */
   --paper-raised: #fbfaf7;  /* hovered or selected row, popovers */
@@ -15,6 +15,40 @@
   --fail-wash: #f7e1da;     /* behind the payload line that did the damage; ink text on it */
   --refusal: #b87a00;       /* over-refusal as a fill or mark */
   --refusal-ink: #7d5300;   /* over-refusal as text */
+
+  /* Semantic roles (named for what they do) */
+  --surface-page: var(--paper);
+  --surface-elevated: var(--paper-raised);
+  --surface-inset: var(--paper-sunk);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --border-subtle: var(--rule);
+  --border-emphasis: var(--rule-strong);
+  --accent-interactive: var(--human);
+  --status-danger: var(--fail);
+  --status-caution: var(--refusal-ink);
+
+  /* Atmospheric surface gradients — Paper theme */
+  --surface-page-wash:
+    radial-gradient(1200px 420px at 18% -80px, rgba(255, 254, 250, 0.92), rgba(244, 243, 238, 0) 68%),
+    linear-gradient(180deg, #f8f7f2 0%, #f4f3ee 280px, #f2f1eb 100%);
+  --surface-modal-wash:
+    linear-gradient(180deg, #fcfbf8 0%, #f4f3ee 140px, #f4f3ee 100%);
+  --surface-bar-wash:
+    linear-gradient(180deg, #fcfbf8 0%, #f5f4ef 100%);
+  --surface-sticky-fade:
+    linear-gradient(180deg, rgba(244, 243, 238, 0.98) 72%, rgba(244, 243, 238, 0) 100%);
+  --surface-row-hover:
+    linear-gradient(90deg, rgba(251, 250, 247, 0.95) 0%, rgba(251, 250, 247, 0.65) 100%);
+  --surface-cta-primary:
+    linear-gradient(180deg, #25271d 0%, #15160f 100%);
+  --surface-cta-primary-hover:
+    linear-gradient(180deg, #2f3126 0%, #1c1d15 100%);
+  --surface-cta-quiet-hover:
+    linear-gradient(180deg, #fbfaf7 0%, #efeee8 100%);
+  --surface-cmd-wash:
+    linear-gradient(180deg, #1d1e16 0%, #15160f 100%);
 
   /* type */
   --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
@@ -32,7 +66,7 @@
   --radius-1: 2px;  /* buttons and the command block; nothing is rounder */
   --stroke-hair: 1px; --stroke-line: 2px; --stroke-gate: 4px;
 
-  /* overlay elevation, Paper theme */
+  /* overlay elevation — Paper theme */
   --overlay-backdrop: rgba(21, 22, 15, 0.44);
   --overlay-border: #bdbcb0;
   --overlay-shadow:
@@ -52,6 +86,25 @@
   --human: #93a5ff; --on-human: #0e1233; --human-wash: #1b2040;
   --fail: #ff7a5c; --fail-wash: #3b1a11;
   --refusal: #e6b13a; --refusal-ink: #e6b13a;
+  --surface-page-wash:
+    radial-gradient(1200px 420px at 18% -80px, rgba(40, 42, 35, 0.55), rgba(19, 20, 17, 0) 68%),
+    linear-gradient(180deg, #171814 0%, #131411 280px, #11120f 100%);
+  --surface-modal-wash:
+    linear-gradient(180deg, #1a1b17 0%, #131411 160px, #131411 100%);
+  --surface-bar-wash:
+    linear-gradient(180deg, #21221d 0%, #1b1c18 100%);
+  --surface-sticky-fade:
+    linear-gradient(180deg, rgba(19, 20, 17, 0.98) 72%, rgba(19, 20, 17, 0) 100%);
+  --surface-row-hover:
+    linear-gradient(90deg, rgba(29, 30, 26, 0.95) 0%, rgba(29, 30, 26, 0.55) 100%);
+  --surface-cta-primary:
+    linear-gradient(180deg, #f3f2eb 0%, #e4e3da 100%);
+  --surface-cta-primary-hover:
+    linear-gradient(180deg, #faf9f4 0%, #ecebe3 100%);
+  --surface-cta-quiet-hover:
+    linear-gradient(180deg, #22231e 0%, #1a1b17 100%);
+  --surface-cmd-wash:
+    linear-gradient(180deg, #f1f0e8 0%, #e6e5dc 100%);
   --overlay-backdrop: rgba(5, 6, 4, 0.72);
   --overlay-border: #3d4038;
   --overlay-shadow:
@@ -71,6 +124,25 @@
     --human: #93a5ff; --on-human: #0e1233; --human-wash: #1b2040;
     --fail: #ff7a5c; --fail-wash: #3b1a11;
     --refusal: #e6b13a; --refusal-ink: #e6b13a;
+    --surface-page-wash:
+      radial-gradient(1200px 420px at 18% -80px, rgba(40, 42, 35, 0.55), rgba(19, 20, 17, 0) 68%),
+      linear-gradient(180deg, #171814 0%, #131411 280px, #11120f 100%);
+    --surface-modal-wash:
+      linear-gradient(180deg, #1a1b17 0%, #131411 160px, #131411 100%);
+    --surface-bar-wash:
+      linear-gradient(180deg, #21221d 0%, #1b1c18 100%);
+    --surface-sticky-fade:
+      linear-gradient(180deg, rgba(19, 20, 17, 0.98) 72%, rgba(19, 20, 17, 0) 100%);
+    --surface-row-hover:
+      linear-gradient(90deg, rgba(29, 30, 26, 0.95) 0%, rgba(29, 30, 26, 0.55) 100%);
+    --surface-cta-primary:
+      linear-gradient(180deg, #f3f2eb 0%, #e4e3da 100%);
+    --surface-cta-primary-hover:
+      linear-gradient(180deg, #faf9f4 0%, #ecebe3 100%);
+    --surface-cta-quiet-hover:
+      linear-gradient(180deg, #22231e 0%, #1a1b17 100%);
+    --surface-cmd-wash:
+      linear-gradient(180deg, #f1f0e8 0%, #e6e5dc 100%);
     --overlay-backdrop: rgba(5, 6, 4, 0.72);
     --overlay-border: #3d4038;
     --overlay-shadow:
