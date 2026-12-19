@@ -80,6 +80,17 @@ export function OverviewInteractive({
     }
   }, []);
 
+  // Mark seen as soon as the first-visit sheet has rendered, so even a page
+  // reload without clicking Close will never re-open it on a second visit.
+  useEffect(() => {
+    if (!aboutOpen || !isFirstVisit) return;
+    try {
+      window.localStorage.setItem(ONBOARDING_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage failures
+    }
+  }, [aboutOpen, isFirstVisit]);
+
   const dismissAbout = useCallback(() => {
     setAboutOpen(false);
     setIsFirstVisit(false);
