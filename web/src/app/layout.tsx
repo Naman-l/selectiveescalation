@@ -1,32 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Atkinson_Hyperlegible_Mono,
-  Atkinson_Hyperlegible_Next,
-  Newsreader,
-} from "next/font/google";
 import "./globals.css";
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const atkinsonSans = Atkinson_Hyperlegible_Next({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-atkinson-sans",
-  display: "swap",
-});
-
-const atkinsonMono = Atkinson_Hyperlegible_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-atkinson-mono",
-  display: "swap",
-});
 
 function resolveSiteUrl(): URL {
   const explicit = process.env["NEXT_PUBLIC_SITE_URL"];
@@ -84,11 +57,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${atkinsonSans.variable} ${atkinsonMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body suppressHydrationWarning>
         <div className="se-page">{children}</div>
       </body>

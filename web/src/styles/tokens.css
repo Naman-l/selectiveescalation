@@ -17,9 +17,9 @@
   --refusal-ink: #7d5300;   /* over-refusal as text */
 
   /* type */
-  --font-serif: var(--font-newsreader, "Newsreader"), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-atkinson-sans, "Atkinson Hyperlegible Next"), "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-mono: var(--font-atkinson-mono, "Atkinson Hyperlegible Mono"), ui-monospace, Menlo, monospace;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, monospace;
 
   /* spacing */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
